@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BrightIdeas Studio creates engaging short-form video edits for brands, founders, and creators.">
+  <title>BrightIdeas Studio — Short-Form Video Editing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #090909;
+      --panel: #121212;
+      --panel-2: #181818;
+      --line: #2b2b2b;
+      --paper: #f5f4ee;
+      --muted: #a4a4a4;
+      --accent: #ffd400;
+      --accent-2: #e7be00;
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      background: var(--ink);
+      font-family: "DM Sans", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .045;
+      z-index: 20;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Oswald", Impact, sans-serif; text-transform: uppercase; line-height: .96; }
+    h2 { margin-bottom: 22px; font-size: clamp(3rem, 8vw, 6.8rem); letter-spacing: -.04em; }
+    .section-intro { max-width: 570px; margin-bottom: 50px; color: var(--muted); font-size: 1.05rem; }
+    section { padding: 110px 0; }
+
+    .nav {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      padding: 25px 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font: 700 1.25rem/1 "Oswald", sans-serif; letter-spacing: -.02em; text-transform: lowercase; }
+    .logo img { width: 42px; height: 42px; object-fit: cover; border-radius: 11px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .83rem; font-weight: 600; }
+    .nav-links a:not(.nav-cta) { color: #d0d0d0; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { padding: 11px 18px; color: #070707; background: var(--accent); border-radius: 100px; }
+    .lang-toggle { padding: 8px 12px; color: #ddd; background: transparent; border: 1px solid #4a4a4a; border-radius: 100px; font: inherit; font-weight: 700; cursor: pointer; }
+    .lang-toggle:hover { color: var(--accent); border-color: var(--accent); }
+    html[lang="zh-CN"] body { font-family: "PingFang SC", "Microsoft YaHei", "DM Sans", sans-serif; }
+    html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.04em; }
+
+    .hero {
+      position: relative;
+      min-height: 960px;
+      height: 100svh;
+      max-height: 1100px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      min-width: 620px;
+      min-height: 620px;
+      right: -15vw;
+      top: -22vw;
+      border: 1px solid #2b2b2b;
+      border-radius: 50%;
+      box-shadow: 0 0 0 9vw #0d0d0d, 0 0 0 calc(9vw + 1px) #242424;
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: 6%;
+      top: 20%;
+      background: var(--accent);
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: .12;
+      z-index: -1;
+    }
+    .hero-content { padding-top: 80px; }
+    .hero-layout { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(34px, 5vw, 72px); }
+    .hero-text h1 { font-size: clamp(4.2rem, 9vw, 8rem); }
+    .hero-text .hero-bottom { align-items: flex-start; flex-direction: column; }
+    .hero-art { position: relative; margin: 0; }
+    .hero-art img { width: 100%; max-height: 760px; object-fit: contain; filter: drop-shadow(0 32px 45px #0009); }
+    .availability { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; color: #c9c9c9; font-size: .82rem; font-weight: 600; }
+    .availability i { width: 9px; height: 9px; background: #65dc86; border-radius: 50%; box-shadow: 0 0 0 5px #65dc8620; }
+    h1 { max-width: 930px; margin-bottom: 30px; font-size: clamp(4.4rem, 13.5vw, 10.5rem); letter-spacing: -.055em; }
+    h1 .stroke { color: transparent; -webkit-text-stroke: 1.5px #f5f4ee; }
+    h1 .accent { display: inline-block; color: var(--accent); white-space: nowrap; }
+    .hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .hero-copy { max-width: 510px; color: #b9b9b9; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .hero-copy strong { color: var(--paper); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 23px; border: 1px solid var(--accent); border-radius: 100px; font-weight: 700; transition: .25s ease; }
+    .button::after { content: "↗"; font-size: 1.15rem; }
+    .button.primary { color: #080808; background: var(--accent); }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #ffd40018; }
+    .scroll-note { position: absolute; right: 28px; bottom: 34px; color: #777; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+    .stats { padding: 30px 0; border-bottom: 1px solid var(--line); background: #0d0d0d; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 14px 30px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; color: var(--accent); font: 600 clamp(2rem, 4vw, 3.5rem)/1 "Oswald", sans-serif; }
+    .stat span { color: var(--muted); font-size: .82rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service { position: relative; min-height: 310px; padding: 32px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: .3s ease; }
+    .service:hover { transform: translateY(-6px); border-color: #6b5a00; background: #16150f; }
+    .service .num { color: var(--accent); font: 600 .85rem "Oswald", sans-serif; letter-spacing: .12em; }
+    .service h3 { margin: 80px 0 18px; font-size: 2rem; }
+    .service p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .service::after { content: "✦"; position: absolute; top: 26px; right: 28px; color: #313131; font-size: 2.2rem; }
+
+    .work { background: var(--paper); color: #0a0a0a; }
+    .work .eyebrow { color: #8b7200; }
+    .work .section-intro { color: #666; }
+    .portfolio-list { display: grid; gap: 110px; margin-top: 70px; }
+    .project-row { display: grid; grid-template-columns: minmax(280px, .8fr) 1.2fr; align-items: center; gap: clamp(50px, 9vw, 125px); }
+    .project-row:nth-child(even) .video-frame { order: 2; justify-self: end; }
+    .project-row:nth-child(even) .project-info { order: 1; }
+    .video-frame { width: min(100%, 410px); aspect-ratio: 9 / 16; overflow: hidden; background: #111; border: 1px solid #d8d5c9; border-radius: 24px; box-shadow: 0 26px 70px #1112; }
+    .video-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .project-number { display: inline-block; margin-bottom: 22px; color: #8b7200; font: 600 .82rem "Oswald", sans-serif; letter-spacing: .15em; }
+    .project-info h3 { max-width: 620px; margin-bottom: 24px; font-size: clamp(2.5rem, 5.6vw, 5.5rem); letter-spacing: -.035em; }
+    .project-info p { max-width: 540px; margin: 0 0 30px; color: #626262; font-size: 1.03rem; }
+    .project-details { display: flex; flex-wrap: wrap; gap: 9px; }
+    .project-details span { padding: 8px 12px; border: 1px solid #d4d1c5; border-radius: 100px; color: #555; font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+
+    .process-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: start; }
+    .process-list { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .step span { color: var(--accent); font: 600 .85rem "Oswald", sans-serif; }
+    .step h3 { margin: 0 0 10px; font-size: 1.7rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .tools { padding-top: 0; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tool { display: flex; align-items: center; gap: 12px; padding: 13px 18px; color: #ddd; background: var(--panel); border: 1px solid var(--line); border-radius: 100px; font-size: .88rem; font-weight: 600; }
+    .tool i { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+
+    .cta { position: relative; padding: 145px 0; overflow: hidden; text-align: center; background: var(--accent); color: #0a0a0a; }
+    .cta::before { content: var(--cta-marquee, "LET'S CREATE • LET'S CREATE •"); position: absolute; left: -4%; top: 30px; width: 108%; color: transparent; -webkit-text-stroke: 1px #1112; font: 700 6rem/1 "Oswald", sans-serif; white-space: nowrap; transform: rotate(-3deg); }
+    .cta h2 { position: relative; max-width: 920px; margin: 0 auto 26px; font-size: clamp(4rem, 10vw, 8.5rem); }
+    html[lang="zh-CN"] .cta h2 { font-size: clamp(2.7rem, 8.2vw, 7rem); }
+    .nowrap { display: inline-block; white-space: nowrap; }
+    .cta p { position: relative; max-width: 560px; margin: 0 auto 36px; color: #3e3600; }
+    .cta .button { position: relative; color: white; background: #090909; border-color: #090909; }
+
+    footer { padding: 36px 0; background: #080808; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; color: #777; font-size: .78rem; }
+    .socials { display: flex; gap: 20px; color: #bbb; }
+    .socials a:hover { color: var(--accent); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      section { padding: 85px 0; }
+      .hero { min-height: 820px; }
+      .hero-bottom { align-items: flex-start; flex-direction: column; }
+      .hero-layout { grid-template-columns: 1.08fr .92fr; gap: 26px; }
+      .hero-text h1 { font-size: clamp(3.8rem, 10vw, 6rem); }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid .service:last-child { grid-column: 1 / -1; }
+      .project-row { grid-template-columns: minmax(250px, .8fr) 1.2fr; gap: 45px; }
+      .process-grid { grid-template-columns: 1fr; gap: 45px; }
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(calc(100% - 28px), var(--max)); }
+      section { padding: 72px 0; }
+      .nav { padding-top: 20px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links { gap: 8px; }
+      .nav-cta { padding: 9px 14px; }
+      .hero { min-height: 0; height: auto; }
+      .hero-content { padding-top: 145px; padding-bottom: 80px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 52px; }
+      .hero-text h1 { font-size: clamp(4rem, 20vw, 6rem); }
+      .hero-art { width: min(88%, 420px); margin-inline: auto; }
+      h1 { font-size: clamp(4rem, 21vw, 6.5rem); }
+      h2 { font-size: clamp(3rem, 17vw, 4.6rem); }
+      .scroll-note { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 16px; border-bottom: 1px solid var(--line); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(3) { padding-left: 0; border-bottom: 0; }
+      .stat:nth-child(4) { border-bottom: 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-grid .service:last-child { grid-column: auto; }
+      .service { min-height: 275px; }
+      .service h3 { margin-top: 60px; }
+      .portfolio-list { gap: 85px; margin-top: 55px; }
+      .project-row { grid-template-columns: 1fr; gap: 34px; }
+      .project-row:nth-child(even) .video-frame, .project-row:nth-child(even) .project-info { order: initial; }
+      .video-frame, .project-row:nth-child(even) .video-frame { width: min(88%, 390px); justify-self: center; }
+      .project-info h3 { font-size: clamp(2.7rem, 14vw, 4.4rem); }
+      .step { grid-template-columns: 45px 1fr; }
+      .cta { padding: 110px 0; }
+      .cta::before { font-size: 3.5rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="BrightIdeas Studio, home"><img src="brightideas-logo.png" alt="">brightideas.studio</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#process" data-i18n="navProcess">Process</a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">中文</button>
+        <a class="nav-cta whatsapp-link" href="https://wa.me/6587930973?text=Hi%20BrightIdeas%20Studio%21%20I%27m%20interested%20in%20short-form%20video%20editing.%0A%0AMy%20name%3A%20%0ABusiness%2Fbrand%3A%20%0AProject%20details%3A%20%0ADeadline%3A%20" target="_blank" rel="noopener" data-i18n="navContact">WhatsApp me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-content">
+        <div class="hero-layout">
+          <div class="hero-text">
+            <div class="availability"><i></i><span data-i18n="availability">Available for new projects</span></div>
+            <h1 data-i18n="heroTitle">Short reel<br><span class="stroke">stories.</span> <span class="accent">Big</span><br>impact.</h1>
+            <div class="hero-bottom">
+              <p class="hero-copy" data-i18n="heroCopy"><strong>BrightIdeas Studio</strong> helps brands turn raw footage into scroll-stopping stories that earn attention—and keep it.</p>
+              <a class="button primary" href="#work" data-i18n="heroButton">View selected work</a>
+            </div>
+          </div>
+          <figure class="hero-art">
+            <img src="hero-cutout.png" alt="Content creator emerging from a smartphone surrounded by social media elements">
+          </figure>
+        </div>
+      </div>
+      <span class="scroll-note" data-i18n="scroll">Scroll to explore ↓</span>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong data-i18n="stat1a">REELS</strong><span data-i18n="stat1b">Short-form focused</span></div>
+        <div class="stat"><strong>9:16</strong><span data-i18n="stat2">Vertical-first edits</span></div>
+        <div class="stat"><strong data-i18n="stat3a">DIRECT</strong><span data-i18n="stat3b">Personal communication</span></div>
+        <div class="stat"><strong>48H</strong><span data-i18n="stat4">Typical turnaround</span></div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="servicesEyebrow">What I do</p>
+        <h2 data-i18n="servicesTitle">Edits built<br>to perform.</h2>
+        <p class="section-intro" data-i18n="servicesIntro">From the first hook to the final frame, every edit is shaped to hold attention and move viewers toward action.</p>
+        <div class="services-grid">
+          <article class="service reveal"><span class="num" data-i18n="service1Num">01 / EDIT</span><h3 data-i18n="service1Title">Short-form editing</h3><p data-i18n="service1Copy">Fast, intentional cuts for Reels, TikTok, and Shorts—with pacing engineered for retention.</p></article>
+          <article class="service reveal"><span class="num" data-i18n="service2Num">02 / MOTION</span><h3 data-i18n="service2Title">Motion & captions</h3><p data-i18n="service2Copy">On-brand captions, clean graphics, and subtle motion that make every message easier to follow.</p></article>
+          <article class="service reveal"><span class="num" data-i18n="service3Num">03 / STRATEGY</span><h3 data-i18n="service3Title">Content repurposing</h3><p data-i18n="service3Copy">Turn podcasts, interviews, and long-form footage into a consistent pipeline of high-value clips.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="workEyebrow">Selected work</p>
+        <h2 data-i18n="workTitle">Made for<br>the feed.</h2>
+        <p class="section-intro" data-i18n="workIntro">A mix of founder stories, product campaigns, educational clips, and lifestyle content—built vertical from frame one.</p>
+        <div class="portfolio-list">
+          <article class="project-row reveal">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/9K4l81sEGqQ?rel=0" title="AI Influencer Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="project-info"><span class="project-number" data-i18n="project1Num">01 / AIGC CREATOR</span><h3 data-i18n="project1Title">AI Influencer Video</h3><p data-i18n="project1Copy">An AI-generated virtual influencer brings the brand script to life through natural delivery, dynamic captions, and engaging short-form editing—without the need for a traditional video shoot.</p><div class="project-details"><span data-i18n="p1Tag1">AI Influencer</span><span data-i18n="p1Tag2">AIGC Content</span><span data-i18n="p1Tag3">Brand Script</span><span data-i18n="p1Tag4">Dynamic Captions</span></div></div>
+          </article>
+          <article class="project-row reveal">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/tJdjFQpZRhw?rel=0" title="Trend-Based Meme Reel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="project-info"><span class="project-number" data-i18n="project2Num">02 / TREND-BASED</span><h3 data-i18n="project2Title">Trend-Based Meme Reel</h3><p data-i18n="project2Copy">A quick, culturally relevant edit built around sharp comedic timing, native-style text, and a familiar format designed for the social feed.</p><div class="project-details"><span data-i18n="p2Tag1">Trend format</span><span data-i18n="p2Tag2">Comedy timing</span><span data-i18n="p2Tag3">Text overlays</span><span data-i18n="p2Tag4">Fast cuts</span></div></div>
+          </article>
+          <article class="project-row reveal">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/CH_SuSlxSW0?rel=0" title="Event Highlight" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="project-info"><span class="project-number" data-i18n="project3Num">03 / EVENT</span><h3 data-i18n="project3Title">Event Highlight</h3><p data-i18n="project3Copy">The strongest moments condensed into an energetic recap, using music-led pacing and clean transitions to capture the atmosphere of the day.</p><div class="project-details"><span data-i18n="p3Tag1">Highlight selection</span><span data-i18n="p3Tag2">Music sync</span><span data-i18n="p3Tag3">Transitions</span><span data-i18n="p3Tag4">Colour</span></div></div>
+          </article>
+          <article class="project-row reveal">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/H6Ylp-J4e-0?rel=0" title="Promotional and Event Invitation Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="project-info"><span class="project-number" data-i18n="project4Num">04 / PROMOTIONAL</span><h3 data-i18n="project4Title">Promotional / Event Invitation</h3><p data-i18n="project4Copy">A focused promotional edit that presents the event clearly, builds interest quickly, and finishes with a direct invitation to take action.</p><div class="project-details"><span data-i18n="p4Tag1">Event details</span><span data-i18n="p4Tag2">Motion text</span><span data-i18n="p4Tag3">Brand styling</span><span data-i18n="p4Tag4">CTA</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap process-grid">
+        <div>
+          <p class="eyebrow" data-i18n="processEyebrow">The process</p>
+          <h2 data-i18n="processTitle">Simple.<br>Fast.<br>Focused.</h2>
+          <p class="section-intro" data-i18n="processIntro">No bloated workflows. Just clear communication, sharp creative, and dependable delivery.</p>
+        </div>
+        <div class="process-list">
+          <article class="step reveal"><span>01</span><div><h3 data-i18n="step1Title">Send the footage</h3><p data-i18n="step1Copy">Share your raw clips, brand notes, references, and the outcome you want from the content.</p></div></article>
+          <article class="step reveal"><span>02</span><div><h3 data-i18n="step2Title">I shape the story</h3><p data-i18n="step2Copy">I find the hook, tighten the pacing, build captions, and add the sound and motion that fit your voice.</p></div></article>
+          <article class="step reveal"><span>03</span><div><h3 data-i18n="step3Title">Review & refine</h3><p data-i18n="step3Copy">You receive a review link, leave timestamped notes, and get a focused revision round.</p></div></article>
+          <article class="step reveal"><span>04</span><div><h3 data-i18n="step4Title">Post & grow</h3><p data-i18n="step4Copy">Download platform-ready exports and put your new content to work across every channel.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="toolsEyebrow">Tools I use</p>
+        <h2 id="tools-title" data-i18n="toolsTitle">The edit stack.</h2>
+        <div class="tools-row">
+          <span class="tool"><i></i>CapCut</span><span class="tool"><i></i>剪映</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap">
+        <h2 data-i18n="ctaTitle">Have footage?<br>Let's make it hit.</h2>
+        <p data-i18n="ctaCopy">Tell me what you’re building and where you want your content to go. I’ll reply with availability and a clear next step.</p>
+        <a class="button whatsapp-link" href="https://wa.me/6587930973?text=Hi%20BrightIdeas%20Studio%21%20I%27m%20interested%20in%20short-form%20video%20editing.%0A%0AMy%20name%3A%20%0ABusiness%2Fbrand%3A%20%0AProject%20details%3A%20%0ADeadline%3A%20" target="_blank" rel="noopener" data-i18n="ctaButton">Chat on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="logo" href="#top"><img src="brightideas-logo.png" alt="">brightideas.studio</a>
+      <span>© <span id="year">2026</span> BrightIdeas Studio. <span data-i18n="copyright">All rights reserved.</span></span>
+      <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="LinkedIn">LinkedIn</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navServices: 'Services', navWork: 'Work', navProcess: 'Process', navContact: 'WhatsApp me',
+        availability: 'Available for new projects',
+        heroTitle: 'Short reel<br><span class="stroke">stories.</span> <span class="accent">Big</span><br>impact.',
+        heroCopy: '<strong>BrightIdeas Studio</strong> helps brands turn raw footage into scroll-stopping stories that earn attention—and keep it.',
+        heroButton: 'View selected work', scroll: 'Scroll to explore ↓',
+        stat1a: 'REELS', stat1b: 'Short-form focused', stat2: 'Vertical-first edits', stat3a: 'DIRECT', stat3b: 'Personal communication', stat4: 'Typical turnaround',
+        servicesEyebrow: 'What I do', servicesTitle: 'Edits built<br>to perform.', servicesIntro: 'From the first hook to the final frame, every edit is shaped to hold attention and move viewers toward action.',
+        service1Num: '01 / EDIT', service1Title: 'Short-form editing', service1Copy: 'Fast, intentional cuts for Reels, TikTok, and Shorts—with pacing engineered for retention.',
+        service2Num: '02 / MOTION', service2Title: 'Motion & captions', service2Copy: 'On-brand captions, clean graphics, and subtle motion that make every message easier to follow.',
+        service3Num: '03 / STRATEGY', service3Title: 'Content repurposing', service3Copy: 'Turn podcasts, interviews, and long-form footage into a consistent pipeline of high-value clips.',
+        workEyebrow: 'Selected work', workTitle: 'Made for<br>the feed.', workIntro: 'A mix of founder stories, product campaigns, educational clips, and lifestyle content—built vertical from frame one.',
+        project1Num: '01 / AIGC CREATOR', project1Title: 'AI Influencer Video', project1Copy: 'An AI-generated virtual influencer brings the brand script to life through natural delivery, dynamic captions, and engaging short-form editing—without the need for a traditional video shoot.',
+        p1Tag1: 'AI Influencer', p1Tag2: 'AIGC Content', p1Tag3: 'Brand Script', p1Tag4: 'Dynamic Captions',
+        project2Num: '02 / TREND-BASED', project2Title: 'Trend-Based Meme Reel', project2Copy: 'A quick, culturally relevant edit built around sharp comedic timing, native-style text, and a familiar format designed for the social feed.',
+        p2Tag1: 'Trend format', p2Tag2: 'Comedy timing', p2Tag3: 'Text overlays', p2Tag4: 'Fast cuts',
+        project3Num: '03 / EVENT', project3Title: 'Event Highlight', project3Copy: 'The strongest moments condensed into an energetic recap, using music-led pacing and clean transitions to capture the atmosphere of the day.',
+        p3Tag1: 'Highlight selection', p3Tag2: 'Music sync', p3Tag3: 'Transitions', p3Tag4: 'Colour',
+        project4Num: '04 / PROMOTIONAL', project4Title: 'Promotional / Event Invitation', project4Copy: 'A focused promotional edit that presents the event clearly, builds interest quickly, and finishes with a direct invitation to take action.',
+        p4Tag1: 'Event details', p4Tag2: 'Motion text', p4Tag3: 'Brand styling', p4Tag4: 'CTA',
+        processEyebrow: 'The process', processTitle: 'Simple.<br>Fast.<br>Focused.', processIntro: 'No bloated workflows. Just clear communication, sharp creative, and dependable delivery.',
+        step1Title: 'Send the footage', step1Copy: 'Share your raw clips, brand notes, references, and the outcome you want from the content.',
+        step2Title: 'I shape the story', step2Copy: 'I find the hook, tighten the pacing, build captions, and add the sound and motion that fit your voice.',
+        step3Title: 'Review & refine', step3Copy: 'You receive a review link, leave timestamped notes, and get a focused revision round.',
+        step4Title: 'Post & grow', step4Copy: 'Download platform-ready exports and put your new content to work across every channel.',
+        toolsEyebrow: 'Tools I use', toolsTitle: 'The edit stack.',
+        ctaTitle: 'Have footage?<br>Let\'s make it hit.', ctaCopy: 'Tell me what you’re building and where you want your content to go. I’ll reply with availability and a clear next step.', ctaButton: 'Chat on WhatsApp',
+        copyright: 'All rights reserved.'
+      },
+      zh: {
+        navServices: '服务', navWork: '作品', navProcess: '流程', navContact: 'WhatsApp 联系',
+        availability: '现正接受新项目',
+        heroTitle: '短视频<br><span class="stroke">讲故事。</span><br><span class="accent">影响力</span><br>不设限。',
+        heroCopy: '<strong>BrightIdeas Studio</strong> 把品牌的原始素材，变成让人停下滑动、愿意看完的精彩短视频。',
+        heroButton: '查看精选作品', scroll: '向下探索 ↓',
+        stat1a: '短视频', stat1b: '专注短内容', stat2: '竖屏优先剪辑', stat3a: '直接', stat3b: '一对一沟通', stat4: '常规交付周期',
+        servicesEyebrow: '我能为你做什么', servicesTitle: '为效果而剪。<br>为行动而生。', servicesIntro: '从开头的吸引点到最后一帧，每一次剪辑都为了留住注意力，并推动观众采取行动。',
+        service1Num: '01 / 剪辑', service1Title: '短视频剪辑', service1Copy: '为 Reels、TikTok 和 Shorts 打造快速而精准的节奏，让观众更愿意看完。',
+        service2Num: '02 / 动效', service2Title: '动效与字幕', service2Copy: '加入符合品牌风格的字幕、清晰图形和自然动效，让信息更容易理解。',
+        service3Num: '03 / 策略', service3Title: '内容再创作', service3Copy: '把播客、访谈和长视频，转化为持续发布的高价值短内容。',
+        workEyebrow: '精选作品', workTitle: '为信息流<br>而生。', workIntro: '从主持人口播、热门梗和活动花絮，到宣传邀请视频——每一支作品都以竖屏体验为出发点。',
+        project1Num: '01 / AIGC 虚拟达人', project1Title: 'AI 虚拟主播视频', project1Copy: '由 AI 生成的虚拟达人出镜，结合品牌脚本、自然口播、动态字幕与节奏剪辑，打造无需真人拍摄的短视频内容。',
+        p1Tag1: 'AI 虚拟主播', p1Tag2: 'AIGC 内容', p1Tag3: '品牌脚本', p1Tag4: '动态字幕',
+        project2Num: '02 / 热门趋势', project2Title: '趋势梗图短视频', project2Copy: '结合当下文化趋势、精准笑点节奏和社交平台原生文字风格，打造更贴近信息流的内容。',
+        p2Tag1: '趋势形式', p2Tag2: '笑点节奏', p2Tag3: '文字动效', p2Tag4: '快速剪辑',
+        project3Num: '03 / 活动', project3Title: '活动精彩花絮', project3Copy: '精选活动中的高光时刻，配合音乐节奏和流畅转场，浓缩现场气氛与精彩体验。',
+        p3Tag1: '高光筛选', p3Tag2: '音乐卡点', p3Tag3: '画面转场', p3Tag4: '色彩调整',
+        project4Num: '04 / 宣传', project4Title: '宣传／活动邀请视频', project4Copy: '清晰呈现活动重点，快速建立兴趣，并以明确行动号召邀请观众参与。',
+        p4Tag1: '活动信息', p4Tag2: '动态文字', p4Tag3: '品牌风格', p4Tag4: '行动号召',
+        processEyebrow: '合作流程', processTitle: '简单。<br>快速。<br>专注。', processIntro: '没有复杂冗长的流程，只有清晰沟通、精准创意和可靠交付。',
+        step1Title: '发送素材', step1Copy: '分享原始视频、品牌资料、参考案例，以及你希望内容达到的目标。',
+        step2Title: '塑造故事', step2Copy: '我会找出吸引点、调整节奏、制作字幕，并加入符合品牌语气的声音与动效。',
+        step3Title: '审阅与优化', step3Copy: '你会收到审阅链接，可按时间点留下意见，并获得一次集中修改。',
+        step4Title: '发布与增长', step4Copy: '下载适合各平台的成品，把新内容运用到不同社交渠道。',
+        toolsEyebrow: '使用工具', toolsTitle: '我的剪辑工具。',
+        ctaTitle: '有素材？<br><span class="nowrap">让它发挥影响力。</span>', ctaCopy: '告诉我你正在打造什么，以及希望内容带你去哪里。我会回复档期与清晰的下一步。', ctaButton: 'WhatsApp 联系我',
+        copyright: '版权所有。'
+      }
+    };
+
+    const englishWhatsApp = 'https://wa.me/6587930973?text=Hi%20BrightIdeas%20Studio%21%20I%27m%20interested%20in%20short-form%20video%20editing.%0A%0AMy%20name%3A%20%0ABusiness%2Fbrand%3A%20%0AProject%20details%3A%20%0ADeadline%3A%20';
+    const chineseWhatsApp = 'https://wa.me/6587930973?text=%E4%BD%A0%E5%A5%BD%20BrightIdeas%20Studio%EF%BC%81%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E7%9F%AD%E8%A7%86%E9%A2%91%E5%89%AA%E8%BE%91%E6%9C%8D%E5%8A%A1%E3%80%82%0A%0A%E6%88%91%E7%9A%84%E5%90%8D%E5%AD%97%EF%BC%9A%0A%E5%93%81%E7%89%8C%EF%BC%8F%E5%85%AC%E5%8F%B8%EF%BC%9A%0A%E9%A1%B9%E7%9B%AE%E8%AF%A6%E6%83%85%EF%BC%9A%0A%E6%9C%9F%E6%9C%9B%E5%AE%8C%E6%88%90%E6%97%A5%E6%9C%9F%EF%BC%9A';
+    const langToggle = document.getElementById('langToggle');
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.style.setProperty('--cta-marquee', lang === 'zh' ? '"一起创作 • 一起创作 •"' : '"LET\'S CREATE • LET\'S CREATE •"');
+      document.querySelectorAll('[data-i18n]').forEach((element) => {
+        const value = translations[lang][element.dataset.i18n];
+        if (value) element.innerHTML = value;
+      });
+      document.querySelectorAll('.whatsapp-link').forEach((link) => link.href = lang === 'zh' ? chineseWhatsApp : englishWhatsApp);
+      langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
+      langToggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换至中文');
+      document.title = lang === 'zh' ? 'BrightIdeas Studio — 短视频剪辑' : 'BrightIdeas Studio — Short-Form Video Editing';
+      document.querySelector('meta[name="description"]').content = lang === 'zh' ? 'BrightIdeas Studio 为品牌、创办人和创作者提供吸引观众的短视频剪辑服务。' : 'BrightIdeas Studio creates engaging short-form video edits for brands, founders, and creators.';
+      try { localStorage.setItem('brightideas-language', lang); } catch (error) {}
+    }
+
+    let currentLanguage = 'en';
+    try { currentLanguage = localStorage.getItem('brightideas-language') || (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'); } catch (error) {}
+    applyLanguage(currentLanguage);
+    langToggle.addEventListener('click', () => {
+      currentLanguage = document.documentElement.lang === 'zh-CN' ? 'en' : 'zh';
+      applyLanguage(currentLanguage);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((item) => observer.observe(item));
+    } else {
+      items.forEach((item) => item.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
